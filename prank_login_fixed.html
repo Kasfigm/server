@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#344451">
+<title>Login to Continue</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #344451;
+    color: #e9edf0;
+    display: flex;
+    justify-content: center;
+}
+
+.page {
+    width: min(100%, 680px);
+    min-height: 100vh;
+    padding: 1px 9px 28px;
+    position: relative;
+}
+
+.privacy-box {
+    position: fixed;
+    right: -10px;
+    bottom: 20px;
+    width: 120px;
+    height: 90px;
+    object-fit: contain;
+    z-index: 9999;
+}
+
+h1 {
+    font-size: clamp(25px, 6vw, 42px);
+    font-weight: 400;
+    text-align: center;
+    margin: 64px 0 24px;
+    letter-spacing: .2px;
+    color: #e8edf1;
+}
+
+.login-card {
+    width: 100%;
+    background: #fff;
+    color: #60696d;
+    border-radius: 13px;
+    padding: 25px 6.2% 36px;
+    box-shadow: 0 1px 2px #1d2a33;
+}
+
+.mascot {
+    display: block;
+    width: min(240px, 62%);
+    height: clamp(170px, 34vw, 250px);
+    object-fit: contain;
+    margin: 0 auto 25px;
+}
+
+label {
+    display: block;
+    font-size: clamp(14px, 2.8vw, 18px);
+    margin: 0 0 9px;
+    color: #60696d;
+}
+
+input {
+    display: block;
+    width: 100%;
+    height: clamp(54px, 10vw, 70px);
+    border: 2px solid #d2d5d5;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 16px;
+    padding: 10px 12px;
+    color: #333;
+    outline: none;
+    margin: 0 0 28px;
+}
+
+input:focus {
+    border-color: #4385ee;
+}
+
+.error-message {
+    display: none;
+    color: #e53935;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: -17px;
+    margin-bottom: 20px;
+}
+
+.login-btn {
+    display: block;
+    height: clamp(62px, 12vw, 78px);
+    width: 100%;
+    border: 0;
+    border-radius: 6px;
+    background: #3d80e9;
+    color: #fff;
+    font-size: clamp(17px, 3vw, 21px);
+    cursor: pointer;
+}
+
+.login-btn:active {
+    background: #286bd0;
+}
+
+.forgot {
+    display: block;
+    margin: 36px auto 0;
+    background: none;
+    border: 0;
+    color: #727a7e;
+    font-size: clamp(14px, 2.8vw, 18px);
+    cursor: pointer;
+}
+
+.footer {
+    text-align: center;
+    color: #87939c;
+    font-size: clamp(13px, 2.5vw, 17px);
+    margin: 24px 0 0;
+}
+
+.notice {
+    font-size: 11px;
+    color: #777;
+    text-align: center;
+    margin-top: 13px;
+    line-height: 1.4;
+}
+
+/* VIDEO PAGE */
+#videoPage {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 20000;
+    align-items: center;
+    justify-content: center;
+}
+
+#videoPage video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media(max-width:480px) {
+    h1 {
+        margin-top: 55px;
+        margin-bottom: 22px;
+    }
+
+    .login-card {
+        padding-top: 22px;
+        padding-bottom: 32px;
+    }
+
+    .mascot {
+        height: 190px;
+        margin-bottom: 24px;
+    }
+
+    input {
+        margin-bottom: 25px;
+    }
+
+    .forgot {
+        margin-top: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page" id="loginPage">
+
+    <img src="privacy.png" class="privacy-box"
+         alt="Privacy - Terms">
+
+    <h1>Login to Continue</h1>
+
+    <section class="login-card">
+
+        <img class="mascot" src="logo.png" alt="Logo">
+
+        <form id="loginForm">
+
+            <label for="username">USERNAME OR EMAIL</label>
+            <input id="username" type="text" required>
+
+            <label for="password">PASSWORD</label>
+            <input id="password" type="password" required>
+
+            <div class="error-message" id="errorMessage">
+                YOUR PASSWORD IS WRONG
+            </div>
+
+            <button class="login-btn" type="submit">
+                LOGIN
+            </button>
+
+        </form>
+
+        <button class="forgot" type="button"
+        onclick="alert('Ini hanya halaman demo. Tidak ada akun yang perlu dipulihkan.')">
+            FORGOT PASSWORD?
+        </button>
+
+        <div class="notice">vps by kasfi.</div>
+
+    </section>
+
+    <div class="footer">
+        © 2015 - 2023 Pterodactyl Software
+    </div>
+
+</main>
+
+<!-- VIDEO -->
+<section id="videoPage">
+    <video id="myVideo" controls playsinline>
+        <source src="video.mp4" type="video/mp4">
+        Browser tidak mendukung video.
+    </video>
+</section>
+
+<script>
+
+// AKUN DEMO
+const users = [
+    { username: "kasfi", password: "12345" },
+    { username: "admin", password: "admin123" },
+    { username: "tes", password: "tes123" },
+    { username: "matz", password: "matzganteng" }
+];
+
+// VALIDASI LOGIN DEMO
+document.getElementById('loginForm')
+.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById('username').value;
+
+    const password =
+        document.getElementById('password').value;
+
+    const error =
+        document.getElementById('errorMessage');
+
+    const cocok = users.some(user =>
+        user.username === username &&
+        user.password === password
+    );
+
+    if (cocok) {
+
+        error.style.display = 'none';
+
+        document.getElementById('loginPage').style.display = 'none';
+
+        const videoPage =
+            document.getElementById('videoPage');
+
+        const video =
+            document.getElementById('myVideo');
+
+        videoPage.style.display = 'flex';
+
+        video.play().catch(() => {
+            video.controls = true;
+        });
+
+    } else {
+
+        error.style.display = 'block';
+
+    }
+
+});
+
+// HILANGKAN ERROR SAAT MENGETIK
+document.getElementById('username')
+.addEventListener('input', function() {
+    document.getElementById('errorMessage').style.display = 'none';
+});
+
+document.getElementById('password')
+.addEventListener('input', function() {
+    document.getElementById('errorMessage').style.display = 'none';
+});
+
+</script>
+
+</body>
+</html>
